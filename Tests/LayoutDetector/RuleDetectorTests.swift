@@ -61,6 +61,8 @@ enum RuleDetectorTests {
         for key in ["didSeedExcExamples", "didSeedExcVkLatin", "didUnseedExcSpotlight"] { defaults.set(true, forKey: key) }
         let exceptions = ExceptionStore(defaults: defaults)
         let backend = ExceptionLayoutRuleBackend(exceptions: exceptions)
+        t.check("Исправляет раскладку в названии Speakey на границе слова",
+                LayoutDetector.mixedRescue(word: "speakун") == .convert(toCyrillic: false))
         for (onScreen, key, expected, deleteCount, toCyrillic) in [
             ("привt", "n", "ет", 1, true),
             ("прbdt", "n", "ивет", 3, true),
@@ -70,6 +72,7 @@ enum RuleDetectorTests {
             ("heдд", "щ", "llo", 2, false),
             ("hудд", "щ", "ello", 3, false),
             ("HELД", "Щ", "LO", 1, false),
+            ("speakу", "н", "ey", 1, false),
         ] {
             let result = LayoutDetector.mixedContinuation(after: onScreen, typed: key, exceptions: exceptions)
             t.check("Подставляет окончание в раскладке начала слова: \(onScreen) + \(key)",

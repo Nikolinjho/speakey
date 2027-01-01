@@ -372,6 +372,7 @@ enum ExtraWords {
     ]
 
     static let en: Set<String> = [
+        "speakey",
         "afk","ahh","ahhh","alphamale","amongus","aurafarming","auraing","backrooms","baka","banger",
         "bangers","based","bbg","beigeflag","benching","betamale","blackpill","blackpilled","blud",
         "bluepill","bluepilled","boomer","bopper","boppers","boujee","brainrot","brainrotted","brainrotting",
